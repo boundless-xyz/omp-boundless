@@ -1,0 +1,17 @@
+{
+  "name": "omp-boundless",
+  "version": "0.1.0",
+  "description": "Boundless provider for omp (Oh My Pi): /login entry and live model list, US and EU",
+  "type": "module",
+  "main": "./index.ts",
+  "license": "MIT",
+  "repository": { "type": "git", "url": "git+https://github.com/boundless-xyz/omp-boundless.git" },
+  "homepage": "https://github.com/boundless-xyz/omp-boundless#readme",
+  "publishConfig": { "access": "public" },
+  "scripts": { "test": "bun test", "prepublishOnly": "bun test" },
+  "omp": { "extensions": ["./index.ts"] },
+  "files": ["index.ts", "boundless.ts", "README.md", "LICENSE"],
+  "keywords": ["omp", "omp-plugin", "oh-my-pi", "boundless", "provider", "login"],
+  "peerDependencies": { "@oh-my-pi/pi-coding-agent": "*" },
+  "peerDependenciesMeta": { "@oh-my-pi/pi-coding-agent": { "optional": true } }
+}

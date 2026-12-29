@@ -1,0 +1,26 @@
+# omp-boundless
+
+[Boundless](https://inference.boundless.network) provider for [omp (Oh My Pi)](https://github.com/can1357/oh-my-pi).
+
+```bash
+omp plugin install omp-boundless
+```
+
+Then run `/login` in omp and pick **Boundless** (or **Boundless EU**). The console opens; create an API key and paste it back. From a shell: `omp login boundless`.
+
+Pick a model with `/model`. The list, prices, context windows and thinking levels come live from the gateway and show only what your key can call.
+
+| Provider | Gateway | Key without `/login` |
+| --- | --- | --- |
+| `boundless` | `api.inference.boundless.network` | `BOUNDLESS_API_KEY` |
+| `boundless-eu` | `api.eu.inference.boundless.network` | `BOUNDLESS_EU_API_KEY` |
+
+A US key does not work in the EU, or the other way round.
+
+If `~/.omp/agent/models.yml` already has a `boundless` provider (our setup command writes one), its `apiKey` wins over `/login`. Remove that block to use the key you log in with.
+
+Remove the plugin with `omp plugin uninstall omp-boundless`.
+
+## Development
+
+`bun test`, then `omp plugin link .` to try it.

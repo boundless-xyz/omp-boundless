@@ -1,0 +1,28 @@
+import type { ExtensionAPI } from "@oh-my-pi/pi-coding-agent";
+import { type BoundlessModel, FALLBACK_MODEL, fetchModels, REGIONS, validateKey } from "./boundless";
+
+/** omp types efforts as a const enum; the strings are the same. */
+const forHost = (models: BoundlessModel[]) => models as never;
+
+export default function boundless(pi: ExtensionAPI) {
+  for (const region of REGIONS) {
+    pi.registerProvider(region.id, {
+      api: "openai-completions",
+      // omp reads an unset variable name as a literal key and shows the provider as logged in.
+      ...(process.env[region.envKey] && { apiKey: region.envKey }),
+      baseUrl: region.baseUrl,
+      models: forHost([FALLBACK_MODEL]),
+      fetchDynamicModels: async (key) => forHost(key ? await fetchModels(region, key) : [FALLBACK_MODEL]),
+      oauth: {
+        name: region.name,
+        async login(callbacks) {
+          callbacks.onAuth({
+            url: `${region.console}/settings/api-keys`,
+            instructions: "Create an API key in the Boundless console and paste it here",
+          });
+          return validateKey(region, await callbacks.onPrompt({ message: `Paste your ${region.name} API key`, placeholder: "sk-..." }));
+        },
+      },
+    });
+  }
+}
