@@ -1,5 +1,5 @@
 import type { ExtensionAPI } from "@oh-my-pi/pi-coding-agent";
-import { type BoundlessModel, FALLBACK_MODEL, fetchModels, REGIONS, validateKey } from "./boundless";
+import { type BoundlessModel, fetchModels, REGIONS, validateKey } from "./boundless";
 
 /** omp types efforts as a const enum; the strings are the same. */
 const forHost = (models: BoundlessModel[]) => models as never;
@@ -11,8 +11,11 @@ export default function boundless(pi: ExtensionAPI) {
       // omp reads an unset variable name as a literal key and shows the provider as logged in.
       ...(process.env[region.envKey] && { apiKey: region.envKey }),
       baseUrl: region.baseUrl,
-      models: forHost([FALLBACK_MODEL]),
-      fetchDynamicModels: async (key) => forHost(key ? await fetchModels(region, key) : [FALLBACK_MODEL]),
+      fetchDynamicModels: async (key) => {
+        // Throw rather than return []: omp keeps any list it gets, so models would stay hidden after a key is set.
+        if (!key) throw new Error(`Set ${region.envKey} or run /login`);
+        return forHost(await fetchModels(region, key));
+      },
       oauth: {
         name: region.name,
         async login(callbacks) {

@@ -15,7 +15,7 @@ Pick a model with `/model`. The list, prices, context windows and thinking level
 | `boundless` | `api.inference.boundless.network` | `BOUNDLESS_API_KEY` |
 | `boundless-eu` | `api.eu.inference.boundless.network` | `BOUNDLESS_EU_API_KEY` |
 
-A US key does not work in the EU, or the other way round.
+A US key does not work in the EU, or the other way round. omp keeps the model list for up to two hours: after you change a key in the environment, run `omp models refresh`.
 
 If `~/.omp/agent/models.yml` already has a `boundless` provider (our setup command writes one), its `apiKey` wins over `/login`. Remove that block to use the key you log in with.
 
