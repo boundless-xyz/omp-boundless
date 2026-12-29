@@ -132,17 +132,3 @@ export async function fetchModels(region: Region, key: string, fetcher: Fetch = 
       return toModel(row, info.get(row.id), typeof name === "string" ? name : undefined);
     });
 }
-
-/** Offered before the first refresh, so `/model` is never empty. */
-export const FALLBACK_MODEL: BoundlessModel = {
-  ...toModel(
-    {
-      id: "deepseek/deepseek-v4.1-flash-1017",
-      context_length: 1_048_576,
-      pricing: { input: 0.097, output: 0.39 },
-      reasoning: { values: ["none", "minimal", "low", "medium", "high", "xhigh", "max"], always_reasons: false },
-    },
-    { supports_vision: true, cache_read_input_token_cost: 1.9e-9 },
-    "DeepSeek V4.1 Flash 1017",
-  ),
-};
