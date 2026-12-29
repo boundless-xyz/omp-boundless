@@ -1,5 +1,6 @@
 import type { ExtensionAPI } from "@oh-my-pi/pi-coding-agent";
 import { type BoundlessModel, fetchModels, REGIONS, validateKey } from "./boundless";
+import { findSetup, signIn } from "./signin";
 
 /** omp types efforts as a const enum; the strings are the same. */
 const forHost = (models: BoundlessModel[]) => models as never;
@@ -19,6 +20,8 @@ export default function boundless(pi: ExtensionAPI) {
       oauth: {
         name: region.name,
         async login(callbacks) {
+          const setup = await findSetup(region);
+          if (setup) return signIn(region, setup, callbacks);
           callbacks.onAuth({
             url: `${region.console}/settings/api-keys`,
             instructions: "Create an API key in the Boundless console and paste it here",

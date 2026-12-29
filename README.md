@@ -6,7 +6,9 @@
 omp plugin install omp-boundless
 ```
 
-Then run `/login` in omp and pick **Boundless** (or **Boundless EU**). The console opens; create an API key and paste it back. From a shell: `omp login boundless`.
+Then run `/login` in omp and pick **Boundless**. Your browser opens; sign in and approve, and omp gets its own new API key. From a shell: `omp login boundless`.
+
+For **Boundless EU**, the console opens instead: create an API key and paste it back. To use a key you already have, set the variable in the table below.
 
 Pick a model with `/model`. The list, prices, context windows and thinking levels come live from the gateway and show only what your key can call.
 
